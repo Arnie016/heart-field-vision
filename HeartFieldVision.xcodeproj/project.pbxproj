@@ -1,0 +1,338 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0770D3BCB4500BB781F3EB30 /* PaperShader in Resources */ = {isa = PBXBuildFile; fileRef = E22B2501D6AC93A3170E69E7 /* PaperShader */; };
+		350729305BD7AD14C9D39BAD /* HeartImmersiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575ABC76C7FCD23FB29113AC /* HeartImmersiveView.swift */; };
+		3ABF22E30D08D0EB2EFD33D6 /* HeartControlDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA28B095ECC1A31E796C90E /* HeartControlDeck.swift */; };
+		6C5707783859FEE55C4C1F8C /* Models in Resources */ = {isa = PBXBuildFile; fileRef = 9BD090A4F034B33E68863E9B /* Models */; };
+		8A83CAD14C5721D0245FB820 /* OpenAIHeartTutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9786FD1C274893AE361987 /* OpenAIHeartTutor.swift */; };
+		B1735D6961060764B421044B /* HeartExperienceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ECAE7B538AA57AA465B4CCF /* HeartExperienceState.swift */; };
+		CF38828B13065E13BA17357F /* HeartFieldVisionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D164294DCE6ECA6E81D4D2C /* HeartFieldVisionApp.swift */; };
+		FD4E92F9DA586EBA2A3D751F /* HeartPaperShaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D1BF8C80DE7B1738299099 /* HeartPaperShaderView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2ECAE7B538AA57AA465B4CCF /* HeartExperienceState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartExperienceState.swift; sourceTree = "<group>"; };
+		3B9786FD1C274893AE361987 /* OpenAIHeartTutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIHeartTutor.swift; sourceTree = "<group>"; };
+		4D164294DCE6ECA6E81D4D2C /* HeartFieldVisionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartFieldVisionApp.swift; sourceTree = "<group>"; };
+		575ABC76C7FCD23FB29113AC /* HeartImmersiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartImmersiveView.swift; sourceTree = "<group>"; };
+		9BD090A4F034B33E68863E9B /* Models */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Models; path = Resources/Models; sourceTree = SOURCE_ROOT; };
+		C7D1BF8C80DE7B1738299099 /* HeartPaperShaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartPaperShaderView.swift; sourceTree = "<group>"; };
+		CBA28B095ECC1A31E796C90E /* HeartControlDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartControlDeck.swift; sourceTree = "<group>"; };
+		E22B2501D6AC93A3170E69E7 /* PaperShader */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PaperShader; path = Resources/PaperShader; sourceTree = SOURCE_ROOT; };
+		FB7404881256DA914A72A2E3 /* HeartFieldVision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HeartFieldVision.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		200624C0AA37E3C6A84E905D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FB7404881256DA914A72A2E3 /* HeartFieldVision.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		896AC6CEE3DF6094A461F544 = {
+			isa = PBXGroup;
+			children = (
+				9BD090A4F034B33E68863E9B /* Models */,
+				E22B2501D6AC93A3170E69E7 /* PaperShader */,
+				DB6543BAD8F1AA432684D2DD /* Sources */,
+				200624C0AA37E3C6A84E905D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DB6543BAD8F1AA432684D2DD /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				CBA28B095ECC1A31E796C90E /* HeartControlDeck.swift */,
+				2ECAE7B538AA57AA465B4CCF /* HeartExperienceState.swift */,
+				4D164294DCE6ECA6E81D4D2C /* HeartFieldVisionApp.swift */,
+				575ABC76C7FCD23FB29113AC /* HeartImmersiveView.swift */,
+				C7D1BF8C80DE7B1738299099 /* HeartPaperShaderView.swift */,
+				3B9786FD1C274893AE361987 /* OpenAIHeartTutor.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5CD90F167584E681AA60E2D8 /* HeartFieldVision */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 71B9706CD9E70EF775A4D50B /* Build configuration list for PBXNativeTarget "HeartFieldVision" */;
+			buildPhases = (
+				68EC9494FFB804CC68BE1B89 /* Sources */,
+				17851803A2D29D56A4C8BB32 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeartFieldVision;
+			packageProductDependencies = (
+			);
+			productName = HeartFieldVision;
+			productReference = FB7404881256DA914A72A2E3 /* HeartFieldVision.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		258570CF4C49867A1878364C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5CD90F167584E681AA60E2D8 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EBB541377C501C2E18638833 /* Build configuration list for PBXProject "HeartFieldVision" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 896AC6CEE3DF6094A461F544;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 200624C0AA37E3C6A84E905D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5CD90F167584E681AA60E2D8 /* HeartFieldVision */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		17851803A2D29D56A4C8BB32 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C5707783859FEE55C4C1F8C /* Models in Resources */,
+				0770D3BCB4500BB781F3EB30 /* PaperShader in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		68EC9494FFB804CC68BE1B89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3ABF22E30D08D0EB2EFD33D6 /* HeartControlDeck.swift in Sources */,
+				B1735D6961060764B421044B /* HeartExperienceState.swift in Sources */,
+				CF38828B13065E13BA17357F /* HeartFieldVisionApp.swift in Sources */,
+				350729305BD7AD14C9D39BAD /* HeartImmersiveView.swift in Sources */,
+				FD4E92F9DA586EBA2A3D751F /* HeartPaperShaderView.swift in Sources */,
+				8A83CAD14C5721D0245FB820 /* OpenAIHeartTutor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3EBF9B967101A2429E5C1090 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Heart Field";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Heart Field uses the microphone for an interruptible spoken anatomy lesson.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnav.HeartFieldVision;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Debug;
+		};
+		B5C15A7BD8A67C60669E2856 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+		D2CFF326C38C945E4BB2C8FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Debug;
+		};
+		FD9E627A2C99F8402060CA1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Heart Field";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Heart Field uses the microphone for an interruptible spoken anatomy lesson.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnav.HeartFieldVision;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		71B9706CD9E70EF775A4D50B /* Build configuration list for PBXNativeTarget "HeartFieldVision" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3EBF9B967101A2429E5C1090 /* Debug */,
+				FD9E627A2C99F8402060CA1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EBB541377C501C2E18638833 /* Build configuration list for PBXProject "HeartFieldVision" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D2CFF326C38C945E4BB2C8FE /* Debug */,
+				B5C15A7BD8A67C60669E2856 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 258570CF4C49867A1878364C /* Project object */;
+}
