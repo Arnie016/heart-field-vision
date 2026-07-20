@@ -50,13 +50,20 @@ require("kSecClassGenericPassword" in tutor, "API key is not routed through Keyc
 require("systemic oxygen saturation" in tutor.lower(), "medical invariant is missing from tutor prompt")
 require("didFinish utterance" in state, "offline narration does not advance from actual speech completion")
 require("Double(wordCount) / 2.45" in state, "muted lesson fallback is not narration-aware")
-require(".task {" not in deck, "immersive heart must not auto-open over the lesson deck")
+require('contains("--proof-spatial")' in deck, "repeatable spatial proof launch is missing")
+require("guard !handledProofLaunch" in deck, "spatial proof launch is not single-shot")
+require("openProofSceneIfRequested()" in deck, "proof launch is not connected to the control deck")
 
 for feature in (
     "MagnifyGesture", "explosion", "coronary-stenosis-marker", "arterial-flow", "venous-flow",
     "electrical-wave", "anatomical-heart-shell-detailed", "anatomical-heart-shell-context", "updateExplosion"
 ):
     require(feature in scene, f"spatial feature missing: {feature}")
+
+require("world.position = [-0.82, 1.32, -1.24]" in scene, "heart is not staged beside the control deck")
+require('callout.position = [0.82, 1.18, -1.34]' in scene, "spatial readout is not separated from the heart")
+require("radialContraction = Float(1 - systole * 0.035)" in scene, "heart shell does not contract during systole")
+require("longitudinalShortening = Float(1 - systole * 0.055)" in scene, "heart shell lacks longitudinal systolic shortening")
 
 stl = ROOT / "Assets" / "Source" / "VH_M_Heart.stl"
 require(stl.exists(), "source heart STL missing")

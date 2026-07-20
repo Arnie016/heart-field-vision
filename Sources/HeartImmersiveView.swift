@@ -15,14 +15,14 @@ struct HeartImmersiveView: View {
 
                 if let field = attachments.entity(for: "heart-field-shader") {
                     field.name = "heart-field-shader"
-                    field.position = [-0.28, 1.24, -1.66]
-                    field.scale = [0.64, 0.64, 0.64]
+                    field.position = [-1.10, 1.34, -1.66]
+                    field.scale = [0.58, 0.58, 0.58]
                     content.add(field)
                 }
 
                 if let callout = attachments.entity(for: "heart-callout") {
                     callout.name = "heart-callout"
-                    callout.position = [0.42, 1.10, -1.30]
+                    callout.position = [0.82, 1.18, -1.34]
                     callout.orientation = simd_quatf(angle: -0.22, axis: [0, 1, 0])
                     content.add(callout)
                 }
@@ -159,8 +159,10 @@ enum HeartSceneFactory {
     static func makeScene() async -> Entity {
         let world = Entity()
         world.name = rootName
-        // Keep the model beside the app window instead of covering its header.
-        world.position = [-0.28, 1.20, -1.24]
+        // Stage the anatomy to the learner's left and the readout to the right.
+        // This keeps the detailed heart fully visible beside—not on top of—the
+        // control deck in the default mixed-immersion composition.
+        world.position = [-0.82, 1.32, -1.24]
 
         let anatomy = Entity()
         anatomy.name = "anatomy-group"
@@ -251,9 +253,14 @@ enum HeartSceneFactory {
         let beatsPerSecond = Double(experience.metrics.heartRate) / 60
         let phase = time * beatsPerSecond * .pi * 2
         let systole = max(0, sin(phase))
-        let pulse = 1 + systole * 0.035
-        let modelScale = Float(experience.zoom * pulse)
-        root.scale = [modelScale, modelScale * Float(1 - systole * 0.012), modelScale]
+        let modelScale = Float(experience.zoom)
+        let radialContraction = Float(1 - systole * 0.035)
+        let longitudinalShortening = Float(1 - systole * 0.055)
+        root.scale = [
+            modelScale * radialContraction,
+            modelScale * longitudinalShortening,
+            modelScale * radialContraction
+        ]
 
         updateChambers(root: root, experience: experience, phase: phase)
         updateExplosion(root: root, experience: experience)

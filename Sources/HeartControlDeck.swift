@@ -8,6 +8,7 @@ struct HeartControlDeck: View {
 
     @State private var immersiveOpen = false
     @State private var showConnection = false
+    @State private var handledProofLaunch = false
 
     var body: some View {
         ZStack {
@@ -36,6 +37,9 @@ struct HeartControlDeck: View {
             TutorConnectionView()
                 .environmentObject(tutor)
                 .environmentObject(experience)
+        }
+        .task {
+            await openProofSceneIfRequested()
         }
     }
 
@@ -272,6 +276,21 @@ struct HeartControlDeck: View {
                 Label("Reset baseline", systemImage: "arrow.counterclockwise")
             }
         }
+    }
+
+    /// Opens the real immersive scene only when a local proof run explicitly asks
+    /// for it. Normal launches still begin on the control deck so the heart never
+    /// appears in an unexplained or uncomfortable position.
+    @MainActor
+    private func openProofSceneIfRequested() async {
+        guard !handledProofLaunch,
+              ProcessInfo.processInfo.arguments.contains("--proof-spatial") else {
+            return
+        }
+
+        handledProofLaunch = true
+        try? await Task.sleep(for: .milliseconds(650))
+        immersiveOpen = await openImmersiveSpace(id: HeartFieldSpace.immersive) == .opened
     }
 
     private func panel<Content: View>(title: String, systemImage: String, @ViewBuilder content: () -> Content) -> some View {

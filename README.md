@@ -6,7 +6,9 @@ This is an educational visualization, not a medical device. Its state model is i
 
 ![Heart Field lesson deck running cleanly in Apple Vision Pro Simulator](Proof/simulator-launch-clean.png)
 
-[Watch the 12-second simulator motion proof](Proof/heart-field-demo.mp4)
+![Heart Field spatial model staged beside the lesson deck](Proof/simulator-spatial-composed.png)
+
+[Watch the 8-second current spatial motion proof](Proof/heart-field-spatial-motion.mp4)
 
 ## What is implemented
 
@@ -14,6 +16,7 @@ This is an educational visualization, not a medical device. Its state model is i
 - Blender-optimized NIH anatomical heart shell with visible attribution.
 - Independently controllable chamber, vessel, blood-flow and conduction layers.
 - Continuous pump, oxygenated/deoxygenated flow and electrical-wave animation.
+- Physiological systolic motion: the shell narrows and shortens with the contracting chambers instead of expanding at peak systole.
 - Zoom, explode, focus/grey-out, normal/stenosis/repair and cutaway controls.
 - A complete offline lesson with local narration so the demo does not require credits.
 - Narration-driven stage timing: a stage advances only after its spoken cue finishes.
@@ -34,6 +37,15 @@ xcodebuild -project HeartFieldVision.xcodeproj \
 
 The app works offline. Live tutoring requires the judge to enter their own OpenAI API key inside the app; the key is stored in the local Keychain and is never written to the repository.
 
+For repeatable simulator screenshots, launch the installed app with the opt-in
+`--proof-spatial` argument. It opens the same `HeartImmersiveView` used by the
+button; normal launches still begin on the lesson deck.
+
+```bash
+xcrun simctl launch --terminate-running-process booted \
+  com.arnav.HeartFieldVision --proof-spatial
+```
+
 ## Asset pipeline
 
 ```bash
@@ -51,7 +63,7 @@ python3 Tests/verify_contract.py
 git diff --check
 ```
 
-The deterministic verifier also guards against the earlier fixed narration cutoff, automatic immersive opening and flat four-sphere-only explosion. Live microphone/WebSocket behavior must still be tested by a human on an authorized account. A successful build alone is not recorded as a live Realtime pass.
+The deterministic verifier also guards against the earlier fixed narration cutoff, accidental automatic immersive opening and flat four-sphere-only explosion. Live microphone/WebSocket behavior must still be tested by a human on an authorized account. A successful build alone is not recorded as a live Realtime pass.
 
 See [Proof/BUILD_PROOF.md](Proof/BUILD_PROOF.md) for the verified build/install/launch boundary and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining human gates.
 

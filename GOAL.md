@@ -11,6 +11,8 @@ Evidence:
 - `/Users/arnav/demp/AshfallVision/Sources/StormglassImmersiveView.swift`: working RealityKit immersive attachments.
 - `Assets/Source/VH_M_Heart.stl`: complete NIH 3D public-domain heart source with major vessels, 149,992 triangles.
 - Xcode 26.6, visionOS 26.5 simulator, XcodeGen and Blender 5.1 are installed locally.
+- `Proof/simulator-spatial-composed.png` and `Proof/heart-field-spatial-motion.mp4`: verified current mixed-immersion composition and eight-second motion proof.
+- `python3 Tests/verify_contract.py`: passes with nine stages, seven bounded tools and the 149,992-triangle source contract; live microphone remains explicitly not run.
 
 Constraints:
 - Keep AshfallVision unchanged; HeartFieldVision is a separate repository.
