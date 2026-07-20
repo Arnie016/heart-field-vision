@@ -21,12 +21,10 @@ Constraints:
 - Prefer one complete normal-to-stenosis-to-repair sequence over unfinished pathology breadth.
 
 Next actions:
-1. Generate an optimized Blender/USDZ anatomical shell and proof render.
-2. Build the native heart scene with pump animation, flow particles, focus/grey-out, explosion and zoom.
-3. Build the one-sitting guided lesson and bounded heart-control tool contract.
-4. Add secret-safe Realtime voice with barge-in and GPT-5.6 Sol lesson planning.
-5. Verify deterministic state tests, clean visionOS build, simulator launch and screenshot.
-6. Commit and push a public source repository with setup, provenance and Build Week evidence.
+1. Human-test one complete offline narrated stage and confirm it advances only after speech finishes.
+2. Human-test one authorized Realtime microphone turn, barge-in and bounded coronary-focus tool call.
+3. Record the under-three-minute demo: clean deck → open spatial model → chambers → stenosis → repair → one tutor interruption.
+4. Add the primary `/feedback` Session ID and founder-edited description, then submit only with explicit approval.
 
 Verification:
 - `python3 Tests/verify_contract.py`

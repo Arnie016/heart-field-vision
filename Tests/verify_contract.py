@@ -26,6 +26,7 @@ for heading in ("Objective:", "Why now:", "Evidence:", "Constraints:", "Next act
 state = (ROOT / "Sources" / "HeartExperienceState.swift").read_text()
 tutor = (ROOT / "Sources" / "OpenAIHeartTutor.swift").read_text()
 scene = (ROOT / "Sources" / "HeartImmersiveView.swift").read_text()
+deck = (ROOT / "Sources" / "HeartControlDeck.swift").read_text()
 readme = (ROOT / "README.md").read_text()
 
 stage_cases = re.findall(r"^\s{4}case ([A-Za-z][A-Za-z0-9]*)$", state, flags=re.MULTILINE)
@@ -47,8 +48,14 @@ require("response.output_audio.delta" in tutor, "Realtime audio output event is 
 require("input_audio_buffer.speech_started" in tutor and "response.cancel" in tutor, "barge-in interruption path is missing")
 require("kSecClassGenericPassword" in tutor, "API key is not routed through Keychain")
 require("systemic oxygen saturation" in tutor.lower(), "medical invariant is missing from tutor prompt")
+require("didFinish utterance" in state, "offline narration does not advance from actual speech completion")
+require("Double(wordCount) / 2.45" in state, "muted lesson fallback is not narration-aware")
+require(".task {" not in deck, "immersive heart must not auto-open over the lesson deck")
 
-for feature in ("MagnifyGesture", "explosion", "coronary-stenosis-marker", "arterial-flow", "venous-flow", "electrical-wave"):
+for feature in (
+    "MagnifyGesture", "explosion", "coronary-stenosis-marker", "arterial-flow", "venous-flow",
+    "electrical-wave", "anatomical-heart-shell-detailed", "anatomical-heart-shell-context", "updateExplosion"
+):
     require(feature in scene, f"spatial feature missing: {feature}")
 
 stl = ROOT / "Assets" / "Source" / "VH_M_Heart.stl"

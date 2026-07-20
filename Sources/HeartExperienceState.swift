@@ -156,6 +156,7 @@ final class HeartExperienceState: ObservableObject {
     @Published var rejectedAction: String?
 
     private var lessonTask: Task<Void, Never>?
+    private var lessonGeneration = 0
     private let narrator = LocalHeartNarrator()
 
     deinit {
@@ -188,24 +189,15 @@ final class HeartExperienceState: ObservableObject {
 
     func startLesson(spoken: Bool = true) {
         lessonTask?.cancel()
+        narrator.stop()
+        lessonGeneration += 1
         isPlaying = true
-        apply(stage: stage, speak: spoken)
-        lessonTask = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(13))
-                guard let self, self.isPlaying else { return }
-                if self.canGoForward {
-                    self.next(spoken: spoken)
-                } else {
-                    self.pauseLesson()
-                    return
-                }
-            }
-        }
+        playCurrentStage(spoken: spoken, generation: lessonGeneration)
     }
 
     func pauseLesson() {
         isPlaying = false
+        lessonGeneration += 1
         lessonTask?.cancel()
         lessonTask = nil
         narrator.stop()
@@ -239,6 +231,16 @@ final class HeartExperienceState: ObservableObject {
     }
 
     func apply(stage newStage: HeartLessonStage, speak: Bool) {
+        if isPlaying {
+            pauseLesson()
+        }
+        configure(stage: newStage)
+        if speak, !isMuted {
+            narrator.speak(newStage.narration)
+        }
+    }
+
+    private func configure(stage newStage: HeartLessonStage) {
         stage = newStage
         focus = newStage.preferredFocus
         pathology = newStage.preferredPathology
@@ -246,9 +248,41 @@ final class HeartExperienceState: ObservableObject {
         transcript = newStage.narration
         lastAction = newStage.title
         rejectedAction = nil
-        if speak, !isMuted, tutorState != .live {
-            narrator.speak(newStage.narration)
+    }
+
+    private func playCurrentStage(spoken: Bool, generation: Int) {
+        configure(stage: stage)
+
+        if spoken, !isMuted {
+            let expectedStage = stage
+            narrator.speak(stage.narration) { [weak self] in
+                guard let self else { return }
+                self.advanceLesson(after: expectedStage, spoken: spoken, generation: generation)
+            }
+            return
         }
+
+        // Muted and agent-driven runs still progress at a narration-aware pace.
+        // The spoken path advances from AVSpeechSynthesizer's real completion.
+        let wordCount = max(1, stage.narration.split(whereSeparator: { $0.isWhitespace }).count)
+        let estimatedSeconds = max(8, Double(wordCount) / 2.45 + 1.2)
+        let expectedStage = stage
+        lessonTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(estimatedSeconds))
+            guard !Task.isCancelled, let self else { return }
+            self.advanceLesson(after: expectedStage, spoken: spoken, generation: generation)
+        }
+    }
+
+    private func advanceLesson(after expectedStage: HeartLessonStage, spoken: Bool, generation: Int) {
+        guard isPlaying, lessonGeneration == generation, stage == expectedStage else { return }
+        guard canGoForward, let nextStage = HeartLessonStage(rawValue: stage.rawValue + 1) else {
+            pauseLesson()
+            lastAction = "Lesson complete—ask about any system"
+            return
+        }
+        stage = nextStage
+        playCurrentStage(spoken: spoken, generation: generation)
     }
 
     @discardableResult
@@ -329,14 +363,19 @@ final class HeartExperienceState: ObservableObject {
 @MainActor
 private final class LocalHeartNarrator: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
+    private var completion: (() -> Void)?
 
     override init() {
         super.init()
         synthesizer.delegate = self
     }
 
-    func speak(_ text: String) {
+    func speak(_ text: String, completion: (() -> Void)? = nil) {
         stop()
+        self.completion = completion
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.rate = 0.47
         utterance.pitchMultiplier = 0.96
@@ -346,8 +385,24 @@ private final class LocalHeartNarrator: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func stop() {
+        completion = nil
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
+        }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let completion = self.completion
+            self.completion = nil
+            completion?()
+        }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            self?.completion = nil
         }
     }
 }

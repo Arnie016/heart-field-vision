@@ -32,11 +32,6 @@ struct HeartControlDeck: View {
             }
             .padding(24)
         }
-        .task {
-            guard !immersiveOpen else { return }
-            let result = await openImmersiveSpace(id: HeartFieldSpace.immersive)
-            immersiveOpen = result == .opened
-        }
         .sheet(isPresented: $showConnection) {
             TutorConnectionView()
                 .environmentObject(tutor)

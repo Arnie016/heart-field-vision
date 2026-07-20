@@ -15,14 +15,14 @@ struct HeartImmersiveView: View {
 
                 if let field = attachments.entity(for: "heart-field-shader") {
                     field.name = "heart-field-shader"
-                    field.position = [0, 1.34, -1.62]
-                    field.scale = [0.72, 0.72, 0.72]
+                    field.position = [-0.28, 1.24, -1.66]
+                    field.scale = [0.64, 0.64, 0.64]
                     content.add(field)
                 }
 
                 if let callout = attachments.entity(for: "heart-callout") {
                     callout.name = "heart-callout"
-                    callout.position = [0.52, 1.37, -1.08]
+                    callout.position = [0.42, 1.10, -1.30]
                     callout.orientation = simd_quatf(angle: -0.22, axis: [0, 1, 0])
                     content.add(callout)
                 }
@@ -159,7 +159,8 @@ enum HeartSceneFactory {
     static func makeScene() async -> Entity {
         let world = Entity()
         world.name = rootName
-        world.position = [0, 1.32, -1.10]
+        // Keep the model beside the app window instead of covering its header.
+        world.position = [-0.28, 1.20, -1.24]
 
         let anatomy = Entity()
         anatomy.name = "anatomy-group"
@@ -167,10 +168,16 @@ enum HeartSceneFactory {
 
         if let url = Bundle.main.url(forResource: "Heart", withExtension: "usdz", subdirectory: "Models"),
            let shell = try? await Entity(contentsOf: url) {
-            shell.name = "anatomical-heart-shell"
+            shell.name = "anatomical-heart-shell-detailed"
             shell.components.set(InputTargetComponent())
             shell.generateCollisionShapes(recursive: true)
             anatomy.addChild(shell)
+
+            let contextShell = shell.clone(recursive: true)
+            contextShell.name = "anatomical-heart-shell-context"
+            contextShell.isEnabled = false
+            applyMaterialRecursively(contextShell, material: material(.muted, opacity: 0.18))
+            anatomy.addChild(contextShell)
         } else {
             anatomy.addChild(makeFallbackShell())
         }
@@ -249,6 +256,7 @@ enum HeartSceneFactory {
         root.scale = [modelScale, modelScale * Float(1 - systole * 0.012), modelScale]
 
         updateChambers(root: root, experience: experience, phase: phase)
+        updateExplosion(root: root, experience: experience)
         updateFlow(root: root, experience: experience, time: time)
         updateFocus(root: root, experience: experience)
 
@@ -270,6 +278,15 @@ enum HeartSceneFactory {
             let baseScale: SIMD3<Float> = isAtrium ? [0.76, 0.72, 0.64] : [0.88, 1.12, 0.68]
             chamber.scale = baseScale * Float(1 - contraction * 0.055)
         }
+    }
+
+    private static func updateExplosion(root: Entity, experience: HeartExperienceState) {
+        let amount = Float(experience.explosion)
+        root.findEntity(named: "anatomy-group")?.position = [0, 0, -0.08 * amount]
+        root.findEntity(named: "vessels-group")?.position = [0.16 * amount, 0.01 * amount, 0.05 * amount]
+        root.findEntity(named: "flow-group")?.position = [0.16 * amount, 0.01 * amount, 0.05 * amount]
+        root.findEntity(named: "electrical-group")?.position = [-0.16 * amount, 0.06 * amount, 0.08 * amount]
+        root.findEntity(named: "coronary-stenosis-marker")?.position = coronaryPath[2] + [0.16 * amount, 0.01 * amount, 0.05 * amount]
     }
 
     private static func updateFlow(root: Entity, experience: HeartExperienceState, time: TimeInterval) {
@@ -296,22 +313,23 @@ enum HeartSceneFactory {
         let flow = root.findEntity(named: "flow-group")
         let electrical = root.findEntity(named: "electrical-group")
         let anatomy = root.findEntity(named: "anatomy-group")
+        let detailedShell = anatomy?.findEntity(named: "anatomical-heart-shell-detailed")
+        let contextShell = anatomy?.findEntity(named: "anatomical-heart-shell-context")
+        let showingRecap = experience.stage == .recap
+        let needsContextShell = experience.focus != .all || experience.explosion > 0.06
 
-        chambers?.isEnabled = experience.focus == .chambers || experience.focus == .all || experience.explosion > 0.05
-        vessels?.isEnabled = experience.focus != .conduction
-        flow?.isEnabled = experience.focus == .circulation || experience.focus == .coronary || experience.focus == .all
+        // Orientation is a clean anatomical read. Teaching overlays appear only
+        // when the relevant system is selected or during the final recap.
+        chambers?.isEnabled = experience.focus == .chambers || experience.explosion > 0.05 || showingRecap
+        vessels?.isEnabled = experience.focus == .circulation || experience.focus == .coronary || experience.explosion > 0.05 || showingRecap
+        flow?.isEnabled = experience.focus == .circulation || experience.focus == .coronary || showingRecap
         electrical?.isEnabled = experience.focus == .conduction || experience.stage == .conduction
 
-        if let shell = anatomy?.children.first {
-            let deemphasize = experience.focus != .all || experience.explosion > 0.06
-            applyMaterialRecursively(
-                shell,
-                material: deemphasize ? material(.muted, opacity: 0.20) : material(.myocardium, opacity: 0.88)
-            )
-        }
+        detailedShell?.isEnabled = !needsContextShell
+        contextShell?.isEnabled = needsContextShell
 
         if let group = chambers {
-            let highlighted = experience.focus == .chambers || experience.focus == .all
+            let highlighted = experience.focus == .chambers || showingRecap
             group.children.forEach { child in
                 let style: VisualStyle = child.name.contains("left") ? .arterial : .venous
                 applyMaterialRecursively(child, material: material(highlighted ? style : .muted, opacity: highlighted ? 0.56 : 0.13))

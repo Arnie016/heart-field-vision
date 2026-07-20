@@ -4,7 +4,7 @@ Heart Field is a spatial anatomy lesson for Apple Vision Pro. A learner can enla
 
 This is an educational visualization, not a medical device. Its state model is intentionally deterministic and does not diagnose, estimate patient risk or recommend treatment.
 
-![Heart Field running in Apple Vision Pro Simulator](Proof/simulator-app.png)
+![Heart Field lesson deck running cleanly in Apple Vision Pro Simulator](Proof/simulator-launch-clean.png)
 
 [Watch the 12-second simulator motion proof](Proof/heart-field-demo.mp4)
 
@@ -16,6 +16,8 @@ This is an educational visualization, not a medical device. Its state model is i
 - Continuous pump, oxygenated/deoxygenated flow and electrical-wave animation.
 - Zoom, explode, focus/grey-out, normal/stenosis/repair and cutaway controls.
 - A complete offline lesson with local narration so the demo does not require credits.
+- Narration-driven stage timing: a stage advances only after its spoken cue finishes.
+- An explicit spatial-model launch so the anatomy never opens over the lesson deck by surprise.
 - Secret-safe OpenAI configuration for `gpt-realtime-2.1` and `gpt-5.6-sol`.
 - Paper Shader field driven by the same physiological state as the 3D scene.
 
@@ -49,7 +51,7 @@ python3 Tests/verify_contract.py
 git diff --check
 ```
 
-Live microphone/WebSocket behavior must be tested by a human on an authorized account. A successful build alone is not recorded as a live Realtime pass.
+The deterministic verifier also guards against the earlier fixed narration cutoff, automatic immersive opening and flat four-sphere-only explosion. Live microphone/WebSocket behavior must still be tested by a human on an authorized account. A successful build alone is not recorded as a live Realtime pass.
 
 See [Proof/BUILD_PROOF.md](Proof/BUILD_PROOF.md) for the verified build/install/launch boundary and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for the remaining human gates.
 
