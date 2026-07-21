@@ -213,12 +213,22 @@ struct HeartControlDeck: View {
 
     private var metricsPanel: some View {
         panel(title: "CAUSE → EFFECT", systemImage: "waveform.path.ecg") {
+            let coronaryFlowDrop = max(0, 100 - experience.metrics.coronaryFlow)
+            let pressureRise = max(0, experience.metrics.pressureGradient - 3)
+            let workloadRise = max(0, experience.metrics.workload - 1.0)
+
             VStack(spacing: 12) {
                 metric("Heart rate", value: "\(experience.metrics.heartRate)", unit: "bpm", color: .red)
                 metric("Systemic O₂", value: "\(experience.metrics.systemicOxygen)", unit: "%", color: .cyan)
                 metric("Coronary flow", value: "\(experience.metrics.coronaryFlow)", unit: "% baseline", color: experience.pathology == .stenosis ? .orange : .green)
                 metric("LV workload", value: String(format: "%.2f", experience.metrics.workload), unit: "× baseline", color: .pink)
                 metric("Pressure cue", value: "\(experience.metrics.pressureGradient)", unit: "relative", color: .purple)
+                if experience.pathology == .stenosis {
+                    Divider()
+                    metric("Flow loss vs healthy", value: "\(coronaryFlowDrop)%", unit: "drop from healthy baseline", color: .orange)
+                    metric("Pressure rise vs healthy", value: "+\(pressureRise)", unit: "relative", color: .purple)
+                    metric("Workload rise", value: String(format: "%.2f", workloadRise), unit: "× baseline", color: .pink)
+                }
 
                 Divider()
 
